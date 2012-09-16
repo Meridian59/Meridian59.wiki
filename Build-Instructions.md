@@ -48,7 +48,7 @@ Extract it somewhere easily accessible (c:\dx8sdk for the example), and update t
 
 LIB = $(LIB);$(BLAKLIBDIR);$(TOPDIR)\miles\lib;C:\dx8sdk\DXF\DXSDK\lib
 INCLUDE = $(INCLUDE);$(BLAKINCLUDEDIR);$(TOPDIR)\miles\include;C:\dx8sdk\DXF\DXSDK\include
-<pre>
+</pre>
 
 ### Environment Shell
 
