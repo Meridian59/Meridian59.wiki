@@ -106,7 +106,7 @@ Example post build script:
 rem begin post.bat
 mkdir c:\m59src\run\localclient\resource\
 c:\m59src\bin\rscmerge.exe -o c:\m59src\run\localclient\resource\rsc0000.rsb c:\m59src\run\server\rsc\*.rsc
-copy /y c:\m59src\resource\room\*.roo c:\m59src\run\localclient\resource\
+copy /y c:\m59src\resource\rooms\*.roo c:\m59src\run\localclient\resource\
 copy /y c:\m59src\module\chess\release\chess.dll c:\m59src\run\localclient\resource\
 copy /y c:\m59src\module\mailnews\release\mailnews.dll c:\m59src\run\localclient\resource\
 copy /y c:\m59src\module\merintr\release\merintr.dll c:\m59src\run\localclient\resource\
