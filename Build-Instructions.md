@@ -90,4 +90,37 @@ Once you've built those components, you should be able to copy the dlls from the
 
 After that, you should now be able to start blakserv.exe.
 
-Without Bkod, you will get a slew of errors regarding resources, this is an open issue.
+### Post Build steps
+
+Once you've built the client and the server (using *nmake RELEASE=1*), you still need to make sure your client has all it needs to allow it to load all the relevant resources and maps.
+
+The server (by default) references the room files in resource\room\*.roo and the bof/rsc files are copied.  Blakserv is going to treat those files as the correct versions.  Your client should have a resource file that is a merged master of all the resources you built in the Bkod target.  
+
+To make that, you'll need to use the rscmerge command, which is documented in the provided manual.  The below would work, if the localclient already had all the resources it needs.  But since it doesn't we'll have to prepare it.
+<pre>c:\m59src\bin\rscmerge.exe -o c:\m59src\run\localclient\resource\rsc0000.rsb c:\m59src\run\server\rsc\*.rsc</pre>
+
+So I prepared a directory by pulling the bgf, wav,xmi,msi, and bsf files (and the lonely Heidelb1.ttf) with all the relevant resources, so it's a one click process post build to have an updated test client.  We can fix some of this in the make process, but the resource files themselves still need to exist somewhere, so you can put them wherever you like.  So long as it's the resource folder that has the newly generated rsc0000.rsb and proper roo files.
+
+Example post build script:
+<pre>
+rem begin post.bat
+mkdir c:\m59src\run\localclient\resource\
+c:\m59src\bin\rscmerge.exe -o c:\m59src\run\localclient\resource\rsc0000.rsb c:\m59src\run\server\rsc\*.rsc
+copy /y c:\m59src\resource\room\*.roo c:\m59src\run\localclient\resource\
+copy /y c:\m59src\module\chess\release\chess.dll c:\m59src\run\localclient\resource\
+copy /y c:\m59src\module\mailnews\release\mailnews.dll c:\m59src\run\localclient\resource\
+copy /y c:\m59src\module\merintr\release\merintr.dll c:\m59src\run\localclient\resource\
+copy /y c:\m59src\module\char\release\char.dll c:\m59src\run\localclient\resource\
+copy /y c:\m59src\module\intro\release\intro.dll c:\m59src\run\localclient\resource\
+copy /y c:\m59src\module\dm\release\dm.dll c:\m59src\run\localclient\resource\
+copy /y c:\m59src\module\admin\release\admin.dll c:\m59src\run\localclient\resource\
+copy /y c:\m59res\Heidelb1.ttf c:\m59src\run\localclient\resource\
+copy /y c:\m59res\*.bgf c:\m59src\run\localclient\resource\
+copy /y c:\m59res\*.wav c:\m59src\run\localclient\resource\
+copy /y c:\m59res\*.xmi c:\m59src\run\localclient\resource\
+copy /y c:\m59res\*.mp3 c:\m59src\run\localclient\resource\
+copy /y c:\m59res\*.bsf c:\m59src\run\localclient\resource\
+rem end post.bat
+</pre>
+
+That will create the directory in the localclient path, and drop the rsb file that makes reference to the kod files you just built.  It will also put the room roo files into the same path, so you can actually load rooms.   The dlls relevant to the client are also copied so you can test admin/dm/and regular user functions.  If you have your resource files in c:\m59res, it will also copy the graphics, and sounds to the test client resource path.
