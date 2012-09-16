@@ -1,6 +1,6 @@
-h1. Build Instructions
+# Build Instructions
 
-h3. Getting the source
+###  Getting the source
 
 So first things first, lets get a copy of the source.  You can download it from:
 https://github.com/Meridian59/Meridian59/zipball/master
@@ -20,7 +20,7 @@ c:\m59src\run\server\memmap
 c:\m59src\run\server\channel
 </pre>
 
-h3. The Build Environment
+### The Build Environment
 
 Once you've got the source, you'll want to get a copy of Visual Studio:
 
@@ -35,7 +35,7 @@ Download now produces an ISO of the install CD which isn't bad either.  Eventual
 
 (Additional Resource: http://social.msdn.microsoft.com/Forums/da-dk/Vsexpressinstall/threads) 
 
-h3. Environment Shell
+### Environment Shell
 
 Once you've installed I recommend creating a build environment batch file.
 
