@@ -35,6 +35,21 @@ Download now produces an ISO of the install CD which isn't bad either.  Eventual
 
 (Additional Resource: http://social.msdn.microsoft.com/Forums/da-dk/Vsexpressinstall/threads) 
 
+#### DirectX SDK ####
+
+In order to compile the client, you'll need the Directx 8 SDK (the dx81sdk_full will work) and you'll want to include the SDK in the path.   Someone on StackOverflow was nice enough to host it: 
+
+http://stackoverflow.com/questions/5192384/looking-for-the-old-directx-8-1-sdk
+
+Extract it somewhere easily accessible (c:\dx8sdk for the example), and update the common makefile in the root of your build directory to include the libraries and headers for directx:
+
+<pre>
+# c:\m59src\common.mak:
+
+LIB = $(LIB);$(BLAKLIBDIR);$(TOPDIR)\miles\lib;C:\dx8sdk\DXF\DXSDK\lib
+INCLUDE = $(INCLUDE);$(BLAKINCLUDEDIR);$(TOPDIR)\miles\include;C:\dx8sdk\DXF\DXSDK\include
+<pre>
+
 ### Environment Shell
 
 Once you've installed I recommend creating a build environment batch file.
