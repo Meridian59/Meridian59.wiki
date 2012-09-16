@@ -69,15 +69,7 @@ Hurray!  We built our first target.
 
 Now that you've completed one target, we want to actually get blackserv running.
 
-You can just nmake the individual targets that will actually compile, or you can download the modified makefile (http://redmine.daenks.org/attachments/download/3/makefile) that resolves the issue.  
-
-The command below will build all the components that currently build with no modifications.
-
-<pre>
-nmake Bserver Bcompiler Bdiff Bdeco Bmakebgf Bsprocket Butil Bupdater Bbbgun
-</pre>
-
-You'll notice, this excludes the client and Bkod (the resource files necessary for the server to do anything useful.)
+You should be able to type "nmake" at the top level to build all of the components.
 
 Once you've built those components, you should be able to copy the dlls from the c:\m59src\run\localclient\ directory into the c:\m59src\run\server directory.  (You will probably need to, though loadkod seems to handle sprocket.dll for you.)
 
