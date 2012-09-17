@@ -94,7 +94,7 @@ After that, you should now be able to start blakserv.exe.
 
 Once you've built the client and the server (using *nmake RELEASE=1*), you still need to make sure your client has all it needs to allow it to load all the relevant resources and maps.
 
-The server (by default) references the room files in resource\room\*.roo and the bof/rsc files created by the Bkod target.  Blakserv is going to treat those files as the correct versions.  Your client should have a resource file that is a merged master of all the resources you built in the Bkod target.  
+The server (by default) references the room files in resource\room\\*.roo and the bof/rsc files created by the Bkod target.  Blakserv is going to treat those files as the correct versions.  Your client should have a resource file that is a merged master of all the resources you built in the Bkod target.  
 
 To make that, you'll need to use the rscmerge command, which is documented in the provided manual.  The below would work, if the localclient already had all the resources it needs.  But since it doesn't we'll have to prepare it.
 <pre>c:\m59src\bin\rscmerge.exe -o c:\m59src\run\localclient\resource\rsc0000.rsb c:\m59src\run\server\rsc\*.rsc</pre>
