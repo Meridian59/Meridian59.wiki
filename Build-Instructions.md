@@ -103,24 +103,33 @@ So I prepared a directory by pulling the bgf, wav,xmi,msi, and bsf files (and th
 
 Example post build script:
 <pre>
-rem begin post.bat
-mkdir c:\m59src\run\localclient\resource\
-c:\m59src\bin\rscmerge.exe -o c:\m59src\run\localclient\resource\rsc0000.rsb c:\m59src\run\server\rsc\*.rsc
-copy /y c:\m59src\resource\rooms\*.roo c:\m59src\run\localclient\resource\
-copy /y c:\m59src\module\chess\release\chess.dll c:\m59src\run\localclient\resource\
-copy /y c:\m59src\module\mailnews\release\mailnews.dll c:\m59src\run\localclient\resource\
-copy /y c:\m59src\module\merintr\release\merintr.dll c:\m59src\run\localclient\resource\
-copy /y c:\m59src\module\char\release\char.dll c:\m59src\run\localclient\resource\
-copy /y c:\m59src\module\intro\release\intro.dll c:\m59src\run\localclient\resource\
-copy /y c:\m59src\module\dm\release\dm.dll c:\m59src\run\localclient\resource\
-copy /y c:\m59src\module\admin\release\admin.dll c:\m59src\run\localclient\resource\
-copy /y c:\m59res\Heidelb1.ttf c:\m59src\run\localclient\resource\
-copy /y c:\m59res\*.bgf c:\m59src\run\localclient\resource\
-copy /y c:\m59res\*.wav c:\m59src\run\localclient\resource\
-copy /y c:\m59res\*.xmi c:\m59src\run\localclient\resource\
-copy /y c:\m59res\*.mp3 c:\m59src\run\localclient\resource\
-copy /y c:\m59res\*.bsf c:\m59src\run\localclient\resource\
-rem end post.bat
+@echo off
+echo Post-Build started.
+echo Clearing client RSC files... 
+del .\run\localclient\resource\*.rsc 
+echo Copying RSC files.... 
+for /R .\kod\ %%f in (*.rsc) do copy "%%f" .\run\server\rsc\ 
+echo Building RSB file.... 
+.\bin\rscmerge.exe -o .\run\localclient\resource\rsc0000.rsb .\run\server\rsc\*.rsc 
+if "%errorlevel%"=="0" echo RSB Success! 
+echo Copying Room files to client folder.
+copy /y .\resource\rooms\*.roo .\run\localclient\resource\
+echo Copying .dll files to client folder.
+copy /y .\module\chess\release\chess.dll .\run\localclient\resource\
+copy /y .\module\mailnews\release\mailnews.dll .\run\localclient\resource\
+copy /y .\module\merintr\release\merintr.dll .\run\localclient\resource\
+copy /y .\module\char\release\char.dll .\run\localclient\resource\
+copy /y .\module\intro\release\intro.dll .\run\localclient\resource\
+copy /y .\module\dm\release\dm.dll .\run\localclient\resource\
+copy /y .\module\admin\release\admin.dll .\run\localclient\resource\
+echo Copying Official Graphics to client folder...
+copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.bgf" .\run\localclient\resource\
+copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.wav" .\run\localclient\resource\
+copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.xmi" .\run\localclient\resource\
+copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.mp3" .\run\localclient\resource\
+copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.bsf" .\run\localclient\resource\
+copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.mid" .\run\localclient\resource\
+echo Post-Build Finished.
 </pre>
 
 That will create the directory in the localclient path, and drop the rsb file that makes reference to the kod files you just built.  It will also put the room roo files into the same path, so you can actually load rooms.   The dlls relevant to the client are also copied so you can test admin/dm/and regular user functions.  If you have your resource files in c:\m59res, it will also copy the graphics, and sounds to the test client resource path.
