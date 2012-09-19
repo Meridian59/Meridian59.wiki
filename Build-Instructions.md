@@ -11,15 +11,6 @@ Now that you've got it, extract it somewhere.
 
 You'll want to create the folders you need for the destination files to drop into.
 
-If you used c:\m59src\ as the directory to extract the source into, you'll need to create:
-<pre>
-c:\m59src\run\server\loadkod
-c:\m59src\run\server\rsc
-c:\m59src\run\server\savegame
-c:\m59src\run\server\memmap
-c:\m59src\run\server\channel
-</pre>
-
 ### The Build Environment
 
 Once you've got the source, you'll want to get a copy of Visual Studio:
