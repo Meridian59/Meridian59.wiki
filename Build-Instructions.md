@@ -132,4 +132,4 @@ copy /y "%userprofile%\AppData\Local\Meridian 59\resource\*.mid" .\run\localclie
 echo Post-Build Finished.
 </pre>
 
-That will create the directory in the localclient path, and drop the rsb file that makes reference to the kod files you just built.  It will also put the room roo files into the same path, so you can actually load rooms.   The dlls relevant to the client are also copied so you can test admin/dm/and regular user functions.  If you have your resource files in c:\m59res, it will also copy the graphics, and sounds to the test client resource path.
+That will create the directory in the localclient path, and drop the rsb file that makes reference to the kod files you just built.  It will also put the room roo files into the same path, so you can actually load rooms.   The dlls relevant to the client are also copied so you can test admin/dm/and regular user functions.  If you have installed the 101/102 client from http://www.meridian59.com, it will also copy the graphics, and sounds to the test client resource path.
