@@ -15,16 +15,8 @@ You'll want to create the folders you need for the destination files to drop int
 
 Once you've got the source, you'll want to get a copy of Visual Studio:
 
-Visual Studio 2008 Express Edition:
-http://www.microsoft.com/en-us/download/details.aspx?id=6506
-
-Visual Studio 2012 Express Edition:
-http://www.microsoft.com/visualstudio/eng/downloads
-(Go down to Visual Studio Express 2012 for Windows Desktop, click the Plus and click "Install now")
-
-Download now produces an ISO of the install CD which isn't bad either.  Eventually you will be prompted to register, you'll need to do this to keep the software working past the 29 day eval.  It's free, you just have to sign in a windows live account.
-
-(Additional Resource: http://social.msdn.microsoft.com/Forums/da-dk/Vsexpressinstall/threads) 
+Visual Studio 2013 Express Edition:
+http://www.visualstudio.com/
 
 #### DirectX SDK ####
 
@@ -45,12 +37,12 @@ INCLUDE = $(INCLUDE);$(BLAKINCLUDEDIR);$(TOPDIR)\miles\include;C:\dx8sdk\DXF\DXS
 
 Once you've installed I recommend creating a build environment batch file.
 
-If you installed visual studio in c:\VS2012\
+If you installed visual studio in c:\VS2013\
 
-You'll want to create a shortcut that has the target of *CMD /k "c:\VS2012\Common7\Tools\vsvars32.bat"*
+You'll want to create a shortcut that has the target of *CMD /k "c:\VS2013\Common7\Tools\vsvars32.bat"*
 And you can set it to start in the directory you extracted meridian in (eg: *c:\m59src\*)
 
-I named mine VS2012 CMD (Meridian)
+I named mine VS2013 CMD (Meridian)
 
 What this does is make sure you have all the path and environment variables you need to successfully build a project.
 
