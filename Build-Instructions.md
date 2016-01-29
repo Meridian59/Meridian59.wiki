@@ -52,14 +52,15 @@ To test this, open up the command shell you just created and execute:
 
 You should get output something like:
 
-<pre>c:\m59src>nmake Bsprocket
+<pre>c:\m59src>nmake Bserver
 
 Microsoft (R) Program Maintenance Utility Version 11.00.50727.1
 Copyright (C) Microsoft Corporation.  All rights reserved.
 
-Making in .\sprocket
-sprocket.c
-   Creating library debug\sprocket.lib and object debug\sprocket.exp
+Making in .\blakserv
+
+<lots of files being compiled here>
+
         1 file(s) copied.
 </pre>
 
