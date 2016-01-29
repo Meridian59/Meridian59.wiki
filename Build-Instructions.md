@@ -48,7 +48,7 @@ What this does is make sure you have all the path and environment variables you 
 
 To test this, open up the command shell you just created and execute:
 
-<pre>nmake Bsprocket</pre>
+<pre>nmake Bserver</pre>
 
 You should get output something like:
 
