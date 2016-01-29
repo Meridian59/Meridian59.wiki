@@ -59,7 +59,7 @@ Copyright (C) Microsoft Corporation.  All rights reserved.
 
 Making in .\blakserv
 
-<lots of files being compiled here>
+...lots of files being compiled here...
 
         1 file(s) copied.
 </pre>
